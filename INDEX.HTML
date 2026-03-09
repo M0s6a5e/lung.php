@@ -1,0 +1,1681 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار لغة PHP / من يوسف محمد</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;900&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #7c3aed;
+            --primary-light: #f3eeff;
+            --primary-dark: #5b21b6;
+            --primary-mid: #8b5cf6;
+            --green: #059669;
+            --green-light: #ecfdf5;
+            --red: #dc2626;
+            --red-light: #fef2f2;
+            --gold: #b45309;
+            --gold-light: #fffbeb;
+            --bg: #faf9ff;
+            --card: #ffffff;
+            --border: #e5e7eb;
+            --text: #111827;
+            --muted: #6b7280;
+            --radius: 14px;
+            --shadow: 0 1px 10px rgba(124, 58, 237, .07), 0 1px 3px rgba(0, 0, 0, .05);
+            --shadow-lg: 0 8px 30px rgba(124, 58, 237, .14);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            padding-bottom: 60px
+        }
+
+        /* ══ LANDING ══ */
+        #modeScreen {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            background: linear-gradient(160deg, #faf9ff 0%, #f0ebff 100%);
+        }
+
+        .land-logo {
+            width: 72px;
+            height: 72px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, var(--primary), #a78bfa);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 34px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 24px rgba(124, 58, 237, .3);
+        }
+
+        .land-title {
+            font-size: 30px;
+            font-weight: 900;
+            margin-bottom: 6px;
+            text-align: center
+        }
+
+        .land-title span {
+            color: var(--primary)
+        }
+
+        .land-sub {
+            color: var(--muted);
+            font-size: 15px;
+            text-align: center;
+            margin-bottom: 12px;
+            max-width: 460px;
+            line-height: 1.7
+        }
+
+        .land-pills {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 40px
+        }
+
+        .land-pill {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 5px 14px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--muted);
+        }
+
+        .mode-cards {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 680px
+        }
+
+        .mode-card {
+            flex: 1;
+            min-width: 260px;
+            max-width: 300px;
+            background: #fff;
+            border: 2px solid var(--border);
+            border-radius: 20px;
+            padding: 34px 26px;
+            text-align: center;
+            cursor: pointer;
+            transition: all .3s;
+            box-shadow: var(--shadow);
+        }
+
+        .mode-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg)
+        }
+
+        .mode-card .mc-icon {
+            font-size: 42px;
+            margin-bottom: 14px
+        }
+
+        .mode-card h3 {
+            font-size: 17px;
+            font-weight: 800;
+            margin-bottom: 8px
+        }
+
+        .mode-card p {
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.7
+        }
+
+        .mc-btn {
+            margin-top: 20px;
+            display: inline-block;
+            padding: 10px 26px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 800;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+            transition: all .2s;
+        }
+
+        .mc-btn:hover {
+            background: var(--primary-dark);
+            transform: scale(1.04)
+        }
+
+        /* ══ QUIZ SCREEN ══ */
+        #quizScreen {
+            display: none;
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 28px 16px
+        }
+
+        .quiz-header {
+            background: #fff;
+            border-radius: var(--radius);
+            padding: 22px 28px;
+            margin-bottom: 10px;
+            box-shadow: var(--shadow);
+            border-top: 6px solid var(--primary);
+        }
+
+        .qh-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px
+        }
+
+        .qh-title {
+            font-size: 19px;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        .qh-badge {
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 13px;
+            border-radius: 20px;
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .qh-desc {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 7px;
+            line-height: 1.6
+        }
+
+        .progress-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 13px
+        }
+
+        .progress-bar {
+            flex: 1;
+            height: 6px;
+            background: var(--border);
+            border-radius: 99px;
+            overflow: hidden
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), #a78bfa);
+            border-radius: 99px;
+            transition: width .5s ease
+        }
+
+        .progress-lbl {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--primary);
+            white-space: nowrap
+        }
+
+        /* info card */
+        .info-card {
+            background: #fff;
+            border-radius: var(--radius);
+            padding: 22px 26px;
+            margin-bottom: 10px;
+            box-shadow: var(--shadow);
+            border-right: 4px solid #f59e0b;
+        }
+
+        .info-card h3 {
+            font-size: 14px;
+            font-weight: 800;
+            margin-bottom: 14px
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px
+        }
+
+        .if-label {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--muted);
+            margin-bottom: 5px;
+            letter-spacing: .4px;
+            text-transform: uppercase
+        }
+
+        .if-input {
+            width: 100%;
+            padding: 9px 13px;
+            border: 1.5px solid var(--border);
+            border-radius: 9px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 13.5px;
+            color: var(--text);
+            outline: none;
+            transition: border-color .2s;
+        }
+
+        .if-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(124, 58, 237, .1)
+        }
+
+        /* section divider */
+        .sec-div {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin: 26px 0 12px
+        }
+
+        .sec-line {
+            flex: 1;
+            height: 1px;
+            background: var(--border)
+        }
+
+        .sec-chip {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            padding: 7px 18px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .chip-mcq {
+            background: #f3eeff;
+            color: var(--primary)
+        }
+
+        .chip-tf {
+            background: #ecfdf5;
+            color: var(--green)
+        }
+
+        .chip-essay {
+            background: #fffbeb;
+            color: var(--gold)
+        }
+
+        /* question card */
+        .q-card {
+            background: #fff;
+            border-radius: var(--radius);
+            padding: 22px 24px;
+            margin-bottom: 10px;
+            box-shadow: var(--shadow);
+            border-right: 4px solid transparent;
+            transition: border-color .2s, box-shadow .2s;
+        }
+
+        .q-card:hover {
+            box-shadow: var(--shadow-lg)
+        }
+
+        .q-card.answered {
+            border-right-color: var(--primary)
+        }
+
+        .q-card.show-mode {
+            border-right-color: var(--green)
+        }
+
+        .q-top {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 16px
+        }
+
+        .q-num {
+            min-width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            background: var(--primary-light);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .q-text {
+            font-size: 15px;
+            font-weight: 700;
+            line-height: 1.7;
+            flex: 1
+        }
+
+        .q-req {
+            color: var(--red);
+            margin-right: 3px
+        }
+
+        /* code snippet in question */
+        .q-code {
+            background: #1e1e2e;
+            color: #cdd6f4;
+            border-radius: 8px;
+            padding: 12px 14px;
+            font-size: 13px;
+            font-family: monospace;
+            margin: 10px 0;
+            line-height: 1.7;
+            overflow-x: auto;
+            direction: ltr;
+            text-align: left;
+        }
+
+        .q-code .kw {
+            color: #cba6f7
+        }
+
+        .q-code .str {
+            color: #a6e3a1
+        }
+
+        .q-code .num {
+            color: #fab387
+        }
+
+        .q-code .fn {
+            color: #89b4fa
+        }
+
+        .q-code .cm {
+            color: #6c7086
+        }
+
+        .q-code .var {
+            color: #f38ba8
+        }
+
+        /* opts */
+        .opts-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px
+        }
+
+        .opt-item {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 11px 14px;
+            border-radius: 9px;
+            border: 1.5px solid var(--border);
+            cursor: pointer;
+            transition: all .17s;
+            font-size: 14px;
+            user-select: none;
+        }
+
+        .opt-item:hover:not(.disabled) {
+            background: var(--primary-light);
+            border-color: var(--primary)
+        }
+
+        .opt-item.selected {
+            background: var(--primary-light);
+            border-color: var(--primary);
+            font-weight: 700
+        }
+
+        .opt-item.disabled {
+            cursor: default
+        }
+
+        .opt-item input[type=radio] {
+            width: 15px;
+            height: 15px;
+            accent-color: var(--primary);
+            flex-shrink: 0
+        }
+
+        .opt-ltr {
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            background: rgba(124, 58, 237, .08);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .opt-item.correct-ans {
+            background: var(--green-light) !important;
+            border-color: var(--green) !important;
+            color: var(--green) !important;
+            font-weight: 700
+        }
+
+        .opt-item.wrong-ans {
+            background: var(--red-light) !important;
+            border-color: var(--red) !important;
+            color: var(--red) !important;
+            text-decoration: line-through
+        }
+
+        .opt-item.show-correct {
+            background: var(--green-light) !important;
+            border-color: var(--green) !important;
+            color: var(--green) !important;
+            font-weight: 700
+        }
+
+        .correct-ans .opt-ltr {
+            background: rgba(5, 150, 105, .12);
+            color: var(--green)
+        }
+
+        .wrong-ans .opt-ltr {
+            background: rgba(220, 38, 38, .1);
+            color: var(--red)
+        }
+
+        .show-correct .opt-ltr {
+            background: rgba(5, 150, 105, .12);
+            color: var(--green)
+        }
+
+        /* TF */
+        .tf-row {
+            display: flex;
+            gap: 10px
+        }
+
+        .tf-btn {
+            flex: 1;
+            padding: 12px;
+            border-radius: 9px;
+            border: 1.5px solid var(--border);
+            background: #fff;
+            font-family: 'Cairo', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all .17s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+        }
+
+        .tf-btn:hover:not(.disabled) {
+            box-shadow: var(--shadow-lg)
+        }
+
+        .tf-btn.disabled {
+            cursor: default
+        }
+
+        .tf-btn.tf-t:hover:not(.disabled),
+        .tf-btn.tf-t.selected {
+            background: var(--green-light);
+            border-color: var(--green);
+            color: var(--green)
+        }
+
+        .tf-btn.tf-f:hover:not(.disabled),
+        .tf-btn.tf-f.selected {
+            background: var(--red-light);
+            border-color: var(--red);
+            color: var(--red)
+        }
+
+        .tf-btn.show-t {
+            background: var(--green-light) !important;
+            border-color: var(--green) !important;
+            color: var(--green) !important
+        }
+
+        .tf-btn.show-f {
+            background: var(--red-light) !important;
+            border-color: var(--red) !important;
+            color: var(--red) !important
+        }
+
+        .tf-btn.res-c {
+            background: var(--green-light) !important;
+            border-color: var(--green) !important;
+            color: var(--green) !important
+        }
+
+        .tf-btn.res-w {
+            background: var(--red-light) !important;
+            border-color: var(--red) !important;
+            color: var(--red) !important
+        }
+
+        /* essay */
+        .essay-ta {
+            width: 100%;
+            min-height: 110px;
+            padding: 12px 14px;
+            border: 1.5px solid var(--border);
+            border-radius: 9px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 13.5px;
+            color: var(--text);
+            resize: vertical;
+            outline: none;
+            transition: border-color .2s;
+            line-height: 1.8;
+        }
+
+        .essay-ta:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(124, 58, 237, .1)
+        }
+
+        .essay-ta.disabled {
+            background: #f9fafb;
+            cursor: default
+        }
+
+        .char-hint {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 4px;
+            text-align: left
+        }
+
+        /* model answer */
+        .model-box {
+            background: #f0fdf4;
+            border: 1.5px solid #bbf7d0;
+            border-radius: 9px;
+            padding: 13px 15px;
+            font-size: 13px;
+            line-height: 1.85;
+            color: #14532d;
+        }
+
+        .model-box strong {
+            color: var(--green);
+            display: block;
+            margin-bottom: 5px;
+            font-size: 11px;
+            letter-spacing: .5px;
+            text-transform: uppercase
+        }
+
+        /* explain */
+        .explain-strip {
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            border-radius: 8px;
+            padding: 9px 13px;
+            font-size: 12.5px;
+            color: #78350f;
+            line-height: 1.7;
+            display: flex;
+            gap: 7px;
+            margin-top: 11px;
+        }
+
+        .ei {
+            flex-shrink: 0;
+            font-size: 14px;
+            margin-top: 1px
+        }
+
+        /* submit */
+        .submit-area {
+            background: #fff;
+            border-radius: var(--radius);
+            padding: 20px 26px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 26px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .missing-note {
+            font-size: 12.5px;
+            color: var(--red);
+            display: none
+        }
+
+        .missing-note.show {
+            display: block
+        }
+
+        .btn-submit {
+            padding: 12px 34px;
+            border-radius: 9px;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            font-family: 'Cairo', sans-serif;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all .2s;
+            box-shadow: 0 4px 14px rgba(124, 58, 237, .3);
+        }
+
+        .btn-submit:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px)
+        }
+
+        .btn-clear {
+            padding: 11px 22px;
+            border-radius: 9px;
+            background: transparent;
+            border: 1.5px solid var(--border);
+            color: var(--muted);
+            font-family: 'Cairo', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all .2s;
+        }
+
+        .btn-clear:hover {
+            background: #f3f4f6;
+            color: var(--text)
+        }
+
+        /* ══ RESULT SCREEN ══ */
+        #resultScreen {
+            display: none;
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 28px 16px
+        }
+
+        .result-hero {
+            background: linear-gradient(135deg, var(--primary), #a78bfa);
+            border-radius: 20px;
+            padding: 38px 30px;
+            text-align: center;
+            color: #fff;
+            margin-bottom: 14px;
+            box-shadow: 0 10px 40px rgba(124, 58, 237, .35);
+        }
+
+        .rh-emoji {
+            font-size: 56px;
+            margin-bottom: 10px;
+            display: block;
+            animation: bob .8s ease infinite alternate
+        }
+
+        @keyframes bob {
+            from {
+                transform: translateY(0)
+            }
+
+            to {
+                transform: translateY(-8px)
+            }
+        }
+
+        .result-hero h2 {
+            font-size: 26px;
+            font-weight: 900;
+            margin-bottom: 5px
+        }
+
+        .rh-sub {
+            font-size: 14px;
+            opacity: .88;
+            margin-bottom: 22px
+        }
+
+        .score-big {
+            display: inline-flex;
+            align-items: baseline;
+            gap: 6px;
+            background: rgba(255, 255, 255, .18);
+            border-radius: 14px;
+            padding: 13px 28px;
+        }
+
+        .score-big .snum {
+            font-size: 50px;
+            font-weight: 900;
+            line-height: 1
+        }
+
+        .score-big .sden {
+            font-size: 20px;
+            opacity: .8
+        }
+
+        .stats-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 12px;
+            flex-wrap: wrap
+        }
+
+        .rstat {
+            flex: 1;
+            min-width: 120px;
+            background: #fff;
+            border-radius: 12px;
+            padding: 16px 14px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .rstat .rsn {
+            font-size: 26px;
+            font-weight: 900;
+            margin-bottom: 3px
+        }
+
+        .rstat .rsl {
+            font-size: 11px;
+            color: var(--muted)
+        }
+
+        .rs-c .rsn {
+            color: var(--green)
+        }
+
+        .rs-w .rsn {
+            color: var(--red)
+        }
+
+        .rs-s .rsn {
+            color: var(--gold)
+        }
+
+        .rs-p .rsn {
+            color: var(--primary)
+        }
+
+        .sec-score-card {
+            background: #fff;
+            border-radius: var(--radius);
+            padding: 18px 22px;
+            margin-bottom: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .ssc-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 10px
+        }
+
+        .ssc-title {
+            font-size: 14px;
+            font-weight: 800
+        }
+
+        .ssc-badge {
+            font-size: 12px;
+            font-weight: 700;
+            padding: 3px 12px;
+            border-radius: 20px
+        }
+
+        .ssc-bar {
+            height: 7px;
+            background: var(--border);
+            border-radius: 99px;
+            overflow: hidden
+        }
+
+        .ssc-fill {
+            height: 100%;
+            border-radius: 99px;
+            transition: width 1s ease
+        }
+
+        .review-hdr {
+            font-size: 16px;
+            font-weight: 900;
+            margin: 26px 0 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px
+        }
+
+        .review-card {
+            background: #fff;
+            border-radius: var(--radius);
+            margin-bottom: 9px;
+            box-shadow: var(--shadow);
+            overflow: hidden
+        }
+
+        .rc-hdr {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 14px 18px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .rc-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            flex-shrink: 0
+        }
+
+        .dot-c {
+            background: var(--green)
+        }
+
+        .dot-w {
+            background: var(--red)
+        }
+
+        .dot-s {
+            background: #f59e0b
+        }
+
+        .rc-q {
+            flex: 1;
+            font-size: 13.5px;
+            font-weight: 600;
+            line-height: 1.5
+        }
+
+        .rc-lbl {
+            font-size: 11.5px;
+            font-weight: 700
+        }
+
+        .rc-tog {
+            color: var(--muted);
+            font-size: 17px;
+            transition: transform .3s;
+            flex-shrink: 0
+        }
+
+        .review-card.open .rc-tog {
+            transform: rotate(180deg)
+        }
+
+        .rc-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height .4s ease;
+            border-top: 1px solid var(--border)
+        }
+
+        .review-card.open .rc-body {
+            max-height: 600px
+        }
+
+        .rc-inner {
+            padding: 14px 18px
+        }
+
+        .ans-cmp {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 10px
+        }
+
+        .ac-box {
+            flex: 1;
+            min-width: 160px;
+            border-radius: 8px;
+            padding: 11px 13px;
+            font-size: 12.5px
+        }
+
+        .ac-u {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #991b1b
+        }
+
+        .ac-c {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            color: #14532d
+        }
+
+        .ac-lbl {
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            margin-bottom: 3px;
+            opacity: .7
+        }
+
+        .ac-val {
+            font-weight: 700;
+            line-height: 1.6
+        }
+
+        .result-btns {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 26px
+        }
+
+        .btn-retry {
+            padding: 12px 30px;
+            border-radius: 9px;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            font-family: 'Cairo', sans-serif;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all .2s;
+            box-shadow: 0 4px 14px rgba(124, 58, 237, .3);
+        }
+
+        .btn-retry:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px)
+        }
+
+        .btn-home {
+            padding: 12px 30px;
+            border-radius: 9px;
+            background: transparent;
+            border: 1.5px solid var(--border);
+            color: var(--text);
+            font-family: 'Cairo', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all .2s;
+        }
+
+        .btn-home:hover {
+            background: #f3f4f6
+        }
+
+        @media(max-width:600px) {
+            .info-grid {
+                grid-template-columns: 1fr
+            }
+
+            .mode-cards {
+                flex-direction: column;
+                align-items: center
+            }
+
+            .submit-area {
+                flex-direction: column;
+                align-items: stretch;
+                text-align: center
+            }
+        }
+
+        .fade-in {
+            animation: fi .45s ease both
+        }
+
+        @keyframes fi {
+            from {
+                opacity: 0;
+                transform: translateY(12px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ══════════════ LANDING ══════════════ -->
+    <div id="modeScreen">
+        <div class="land-logo">🐘</div>
+        <h1 class="land-title">اختبار لغة <span>PHP من يوسف محمد </span></h1>
+        <p class="land-sub">اختبار شامل يغطي مفاهيم لغة PHP من الأساسيات حتى المفاهيم المتقدمة — اختر الوضع المناسب لك
+        </p>
+        <div class="land-pills">
+            <span class="land-pill">🔵 10 اختيار متعدد</span>
+            <span class="land-pill">✅ 10 صح وخطأ</span>
+            <span class="land-pill">📝 5 مقالي</span>
+            <span class="land-pill">⏱️ 25 سؤال</span>
+        </div>
+
+        <div class="mode-cards">
+            <div class="mode-card fade-in" style="animation-delay:.05s">
+                <div class="mc-icon">✍️</div>
+                <h3>وضع الاختبار</h3>
+                <p>أجب عن جميع الأسئلة بنفسك، ثم احصل على تقييم كامل مع عرض الإجابات الصحيحة والشرح.</p>
+                <button class="mc-btn" onclick="startMode('exam')">ابدأ الاختبار</button>
+            </div>
+            <div class="mode-card fade-in" style="animation-delay:.12s">
+                <div class="mc-icon">👁️</div>
+                <h3>وضع العرض</h3>
+                <p>اعرض جميع الأسئلة مع الإجابات الصحيحة فوراً — مثالي للمراجعة السريعة.</p>
+                <button class="mc-btn" onclick="startMode('show')">عرض الإجابات</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══════════════ QUIZ SCREEN ══════════════ -->
+    <div id="quizScreen">
+        <div class="quiz-header fade-in">
+            <div class="qh-top">
+                <div class="qh-title">🐘 اختبار لغة PHP</div>
+                <div class="qh-badge" id="modeBadge">—</div>
+            </div>
+            <div class="qh-desc" id="headerDesc">—</div>
+            <div class="progress-row" id="progressRow" style="display:none">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill" style="width:0%"></div>
+                </div>
+                <div class="progress-lbl" id="progressLbl">0 / 0</div>
+            </div>
+        </div>
+
+        <div class="info-card fade-in" id="infoCard" style="display:none">
+            <h3>📋 بيانات الطالب</h3>
+            <div class="info-grid">
+                <div>
+                    <label class="if-label">الاسم الكامل *</label>
+                    <input class="if-input" id="sName" type="text" placeholder="أدخل اسمك كاملاً">
+                </div>
+                <div>
+                    <label class="if-label">الرقم الجامعي *</label>
+                    <input class="if-input" id="sId" type="text" placeholder="مثال: 20210001">
+                </div>
+                <div>
+                    <label class="if-label">الشعبة</label>
+                    <input class="if-input" id="sGroup" type="text" placeholder="مثال: أ">
+                </div>
+                <div>
+                    <label class="if-label">التاريخ</label>
+                    <input class="if-input" id="sDate" type="date">
+                </div>
+            </div>
+        </div>
+
+        <div id="questionsWrap"></div>
+
+        <div class="submit-area fade-in" id="submitArea" style="display:none">
+            <div>
+                <div class="missing-note" id="missingNote">⚠️ يرجى الإجابة على جميع الأسئلة الإلزامية</div>
+                <div style="font-size:12px;color:var(--muted)">تأكد من إجابة جميع الأسئلة قبل الإرسال</div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button class="btn-clear" onclick="clearAll()">مسح الكل</button>
+                <button class="btn-submit" onclick="submitExam()">إرسال الاختبار ✓</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══════════════ RESULT SCREEN ══════════════ -->
+    <div id="resultScreen"></div>
+
+    <script>
+        /* ═══════════════ DATA ═══════════════ */
+        const SECTIONS = [
+            {
+                id: 'mcq', label: 'اختيار من متعدد', icon: '🔵', chip: 'chip-mcq',
+                qs: [
+                    {
+                        q: 'ما هو الرمز المستخدم لبدء متغير في PHP؟',
+                        opts: ['#', '@', '$', '&'],
+                        ans: 2,
+                        explain: 'في PHP تبدأ جميع المتغيرات بعلامة الدولار $ متبوعةً باسم المتغير مثل: $name'
+                    },
+                    {
+                        q: 'ما الناتج الصحيح للكود التالي؟',
+                        code: `<span class="kw">echo</span> <span class="num">10</span> + <span class="str">"5 apples"</span>;`,
+                        opts: ['10', '5 apples', '15', 'خطأ في الكود'],
+                        ans: 2,
+                        explain: 'PHP تحوّل السلسلة النصية "5 apples" إلى الرقم 5 تلقائياً عند استخدامها في عملية حسابية.'
+                    },
+                    {
+                        q: 'أيٌّ من التالي يُستخدم لإنشاء اتصال بقاعدة بيانات MySQL في PHP الحديثة؟',
+                        opts: ['mysql_connect()', 'mysqli_connect()', 'db_connect()', 'sql_open()'],
+                        ans: 1,
+                        explain: 'mysqli_connect() هي الدالة الحديثة للاتصال بـ MySQL. أما mysql_connect() فقد أُزيلت في PHP 7.'
+                    },
+                    {
+                        q: 'ما الفرق بين == و === في PHP؟',
+                        opts: [
+                            'لا فرق بينهما',
+                            '== يقارن القيمة فقط، === يقارن القيمة والنوع معاً',
+                            '=== يقارن القيمة فقط، == يقارن القيمة والنوع',
+                            '== للأرقام فقط و=== للنصوص'
+                        ],
+                        ans: 1,
+                        explain: 'مثال: "5" == 5 يُعطي true لأن القيمة متساوية، لكن "5" === 5 يُعطي false لأن الأنواع مختلفة (string vs int).'
+                    },
+                    {
+                        q: 'ما هي دالة PHP المستخدمة لتشفير كلمة المرور بشكل آمن؟',
+                        opts: ['md5()', 'sha1()', 'password_hash()', 'encrypt()'],
+                        ans: 2,
+                        explain: 'password_hash() هي الطريقة الآمنة الموصى بها، تستخدم خوارزمية bcrypt. md5 وsha1 غير آمنتين لتشفير كلمات المرور.'
+                    },
+                    {
+                        q: 'أيٌّ من التالي يُعيد طول سلسلة نصية في PHP؟',
+                        opts: ['length()', 'size()', 'strlen()', 'count()'],
+                        ans: 2,
+                        explain: 'strlen($str) تُعيد عدد البايتات في السلسلة. لحساب عدد الحروف العربية يُستخدم mb_strlen().'
+                    },
+                    {
+                        q: 'ما هي طريقة تمرير البيانات الأكثر أماناً في نماذج HTML مع PHP؟',
+                        opts: ['$_GET', '$_POST', '$_REQUEST', '$_SERVER'],
+                        ans: 1,
+                        explain: '$_POST أكثر أماناً من $_GET لأن البيانات لا تظهر في URL، لكن كلاهما يحتاج تحقق وتعقيم قبل الاستخدام.'
+                    },
+                    {
+                        q: 'ما ناتج الكود التالي؟',
+                        code: `<span class="var">$x</span> = <span class="num">5</span>;\n<span class="kw">echo</span> <span class="var">$x</span>++;`,
+                        opts: ['5', '6', '4', 'خطأ'],
+                        ans: 0,
+                        explain: '$x++ هو Post-increment: يُعيد القيمة الحالية (5) أولاً ثم يزيدها. أما ++$x فيزيد أولاً ثم يُعيد (6).'
+                    },
+                    {
+                        q: 'أيٌّ من التالي يُستخدم لتضمين ملف PHP مع إيقاف التنفيذ عند الفشل؟',
+                        opts: ['include', 'require', 'include_once', 'require_once'],
+                        ans: 1,
+                        explain: 'require() يوقف التنفيذ بـ Fatal Error عند فشل تحميل الملف، بينما include() يُصدر تحذيراً فقط ويكمل التنفيذ.'
+                    },
+                    {
+                        q: 'ما هو نوع البيانات الناتج عن: gettype(3.14) في PHP؟',
+                        opts: ['integer', 'float', 'double', 'number'],
+                        ans: 2,
+                        explain: 'PHP تُسمّي نوع الأعداد العشرية "double" (وإن كان مرادفاً لـ float) هذا هو الناتج الذي تُعيده gettype().'
+                    }
+                ]
+            },
+            {
+                id: 'tf', label: 'صح وخطأ', icon: '✅', chip: 'chip-tf',
+                qs: [
+                    { q: 'PHP هي لغة برمجة من جانب الخادم (Server-Side).', ans: true, explain: 'نعم، PHP تُنفَّذ على الخادم وتُرسل ناتج HTML للمتصفح.' },
+                    { q: 'المتغيرات في PHP حساسة لحالة الأحرف (Case-Sensitive).', ans: true, explain: '$Name و$name متغيران مختلفان. أما أسماء الدوال فهي غير حساسة لحالة الأحرف.' },
+                    { q: 'يمكن في PHP استخدام علامة النقطة (.) لدمج السلاسل النصية.', ans: true, explain: '$str = "Hello" . " " . "World"; — النقطة هي عامل الدمج في PHP.' },
+                    { q: 'الدالة md5() كافية لحماية كلمات المرور في التطبيقات الحديثة.', ans: false, explain: 'md5 خوارزمية سريعة وغير آمنة لتشفير كلمات المرور. يجب استخدام password_hash() مع bcrypt.' },
+                    { q: 'PHP تدعم البرمجة الكائنية (OOP).', ans: true, explain: 'PHP تدعم OOP كاملاً منذ الإصدار 5: الكلاسات، الوراثة، الواجهات، السمات (Traits).' },
+                    { q: '$_SESSION تحتاج إلى استدعاء session_start() قبل الاستخدام.', ans: true, explain: 'session_start() يجب أن تكون أول شيء في الصفحة (قبل أي إخراج HTML).' },
+                    { q: 'الدالة die() في PHP تُكمل تنفيذ بقية الكود بعد طباعة الرسالة.', ans: false, explain: 'die() = exit() — تُوقف تنفيذ السكريبت فوراً بعد طباعة الرسالة.' },
+                    { q: 'يمكن استخدام PHP لإنشاء ملفات PDF.', ans: true, explain: 'نعم، باستخدام مكتبات مثل FPDF أو TCPDF أو Dompdf.' },
+                    { q: 'التعليقات في PHP تُنفَّذ وتظهر في الصفحة النهائية.', ans: false, explain: 'التعليقات (// أو /* */ أو #) تُتجاهل تماماً من المُفسِّر ولا تظهر للمستخدم.' },
+                    { q: 'PHP 8 أضافت ميزة "Named Arguments" (الوسيطات المسماة).', ans: true, explain: 'في PHP 8 يمكن: htmlspecialchars(string: $s, double_encode: false) بدل ترتيب المعاملات.' }
+                ]
+            },
+            {
+                id: 'essay', label: 'أسئلة مقالية', icon: '📝', chip: 'chip-essay',
+                qs: [
+                    {
+                        q: 'اشرح الفرق بين include و require في PHP، ومتى تستخدم كل منهما؟',
+                        model: `الفرق الرئيسي في التعامل مع الأخطاء:\n\n• include(): عند فشل تحميل الملف، يُصدر تحذيراً (Warning) ويُكمل تنفيذ الكود.\n• require(): عند فشل تحميل الملف، يوقف التنفيذ بـ Fatal Error.\n\nالاستخدام:\n- require: الملفات الأساسية التي يعتمد عليها التطبيق (إعدادات قاعدة البيانات، الدوال الرئيسية).\n- include: الملفات الاختيارية مثل الشريط الجانبي أو الإعلانات.\n\nالإصدارات _once تمنع تضمين نفس الملف أكثر من مرة.`,
+                        explain: 'القاعدة: استخدم require لكل ما يُوقف التطبيق إن غاب.'
+                    },
+                    {
+                        q: 'ما هو SQL Injection؟ وكيف تحمي تطبيق PHP منه؟',
+                        model: `SQL Injection: هجوم يحقن فيه المهاجم كود SQL ضار في حقول الإدخال للتلاعب بقاعدة البيانات.\n\nمثال الهجوم:\n  ' OR '1'='1  → يُعيد كل السجلات\n\nطرق الحماية:\n1. Prepared Statements (PDO/MySQLi):\n   $stmt = $pdo->prepare("SELECT * FROM users WHERE id = ?");\n   $stmt->execute([$id]);\n\n2. التحقق من المدخلات وتعقيمها قبل الاستخدام.\n3. عدم عرض رسائل الخطأ للمستخدم.\n4. منح قاعدة البيانات أدنى الصلاحيات اللازمة.`,
+                        explain: 'Prepared Statements هي الحل الأمثل — تفصل الكود عن البيانات تماماً.'
+                    },
+                    {
+                        q: 'اشرح مفهوم الجلسات (Sessions) في PHP وكيف تعمل.',
+                        model: `الجلسة (Session): آلية لتخزين بيانات المستخدم على الخادم بين طلبات HTTP المتعددة.\n\nكيف تعمل:\n1. session_start() — ينشئ جلسة جديدة أو يستأنف موجودة.\n2. PHP تُنشئ معرّفاً فريداً (Session ID) يُرسل للمتصفح كـ Cookie.\n3. البيانات تُخزَّن على الخادم في $_SESSION['key'] = 'value'.\n4. في كل طلب، يُرسل المتصفح الـ Session ID فيتعرف الخادم على المستخدم.\n5. session_destroy() لإنهاء الجلسة عند تسجيل الخروج.\n\nالفرق عن Cookies: Session تُخزَّن على الخادم (أكثر أماناً)، Cookies على المتصفح.`,
+                        explain: 'الجلسات ضرورية لأنظمة تسجيل الدخول وسلة التسوق وغيرها.'
+                    },
+                    {
+                        q: 'ما هو PDO في PHP؟ واذكر مزاياه مقارنةً بـ MySQLi.',
+                        model: `PDO (PHP Data Objects): طبقة تجريد للوصول لقواعد البيانات في PHP.\n\nمزايا PDO:\n• يدعم 12+ قاعدة بيانات (MySQL, PostgreSQL, SQLite, Oracle...).\n• Prepared Statements لمنع SQL Injection.\n• معالجة الأخطاء بـ Exceptions.\n• كود قابل للنقل لقاعدة بيانات مختلفة بتغيير سطر واحد.\n\nمقارنة مع MySQLi:\n- MySQLi: خاص بـ MySQL فقط، يدعم Procedural و OOP.\n- PDO: متعدد القواعد، OOP فقط، أكثر مرونة.\n\nالتوصية: PDO للمشاريع الكبيرة، MySQLi إذا كنت متأكداً من استخدام MySQL فقط.`,
+                        explain: 'PDO هو الاختيار الأفضل في المشاريع الحديثة لمرونته وأمانه.'
+                    },
+                    {
+                        q: 'اشرح مبدأ البرمجة الكائنية (OOP) في PHP مع ذكر المفاهيم الأساسية.',
+                        model: `OOP في PHP: أسلوب برمجي يُنظّم الكود في وحدات تُسمى كلاسات (Classes).\n\nالمفاهيم الأساسية:\n\n• Class: قالب لإنشاء الكائنات. يحتوي خصائص (Properties) وأساليب (Methods).\n• Object: نسخة من الكلاس. $obj = new ClassName();\n• Encapsulation: إخفاء التفاصيل الداخلية بـ public/private/protected.\n• Inheritance: الوراثة — كلاس ابن يرث من أب: class Cat extends Animal {}\n• Polymorphism: تعدد الأشكال — تجاوز (Override) الأساليب الموروثة.\n• Interface: عقد يلزم الكلاس بتطبيق أساليب محددة.\n\nالفائدة: كود منظم قابل لإعادة الاستخدام والتوسع والصيانة.`,
+                        explain: 'أطر العمل الحديثة مثل Laravel تعتمد بالكامل على OOP.'
+                    }
+                ]
+            }
+        ];
+
+        /* ═══════════════ STATE ═══════════════ */
+        let mode = '';
+        let userAnswers = {};
+
+        /* ═══════════════ START ═══════════════ */
+        function startMode(m) {
+            mode = m;
+            document.getElementById('modeScreen').style.display = 'none';
+            document.getElementById('quizScreen').style.display = 'block';
+
+            const badge = document.getElementById('modeBadge');
+            const desc = document.getElementById('headerDesc');
+
+            if (mode === 'exam') {
+                badge.textContent = '✍️ وضع الاختبار';
+                badge.style.cssText = 'background:var(--primary-light);color:var(--primary);font-size:12px;font-weight:700;padding:4px 13px;border-radius:20px;';
+                desc.textContent = 'أجب عن جميع الأسئلة ثم اضغط "إرسال الاختبار" للحصول على تقييمك الكامل.';
+                document.getElementById('infoCard').style.display = 'block';
+                document.getElementById('progressRow').style.display = 'flex';
+                document.getElementById('submitArea').style.display = 'flex';
+                document.getElementById('sDate').value = new Date().toISOString().split('T')[0];
+            } else {
+                badge.textContent = '👁️ وضع العرض';
+                badge.style.cssText = 'background:#ecfdf5;color:var(--green);font-size:12px;font-weight:700;padding:4px 13px;border-radius:20px;';
+                desc.textContent = 'جميع الإجابات الصحيحة معروضة أمامك — مثالي للمراجعة والدراسة.';
+            }
+
+            renderQuestions();
+            updateProgress();
+        }
+
+        /* ═══════════════ RENDER ═══════════════ */
+        function renderQuestions() {
+            const wrap = document.getElementById('questionsWrap');
+            wrap.innerHTML = '';
+            let gn = 0;
+
+            SECTIONS.forEach(sec => {
+                // Section header
+                const sd = document.createElement('div');
+                sd.className = 'sec-div fade-in';
+                sd.innerHTML = `<div class="sec-line"></div>
+      <div class="sec-chip ${sec.chip}">${sec.icon} ${sec.label} <span style="opacity:.6;font-weight:500">(${sec.qs.length})</span></div>
+      <div class="sec-line"></div>`;
+                wrap.appendChild(sd);
+
+                sec.qs.forEach((q, qi) => {
+                    gn++;
+                    const key = sec.id + '_' + qi;
+                    const card = document.createElement('div');
+                    card.className = 'q-card fade-in' + (mode === 'show' ? ' show-mode' : '');
+                    card.id = 'card_' + key;
+                    card.style.animationDelay = (gn * 0.025) + 's';
+
+                    const letters = ['أ', 'ب', 'ج', 'د'];
+                    let body = '';
+
+                    // Code block if exists
+                    const codeBlock = q.code ? `<div class="q-code">${q.code}</div>` : '';
+
+                    /* ── MCQ ── */
+                    if (sec.id === 'mcq') {
+                        if (mode === 'show') {
+                            body = '<div class="opts-list">' + q.opts.map((o, oi) =>
+                                `<div class="opt-item disabled ${oi === q.ans ? 'show-correct' : ''}">
+              <div class="opt-ltr">${letters[oi]}</div>${o}
+              ${oi === q.ans ? '<span style="margin-right:auto;font-size:11px;font-weight:700">✔ صحيح</span>' : ''}
+            </div>`).join('') + '</div>';
+                        } else {
+                            body = '<div class="opts-list">' + q.opts.map((o, oi) =>
+                                `<label class="opt-item" id="opt_${key}_${oi}" onclick="pickMCQ('${key}',${oi})">
+              <input type="radio" name="${key}" value="${oi}">
+              <div class="opt-ltr">${letters[oi]}</div>${o}
+            </label>`).join('') + '</div>';
+                        }
+                    }
+
+                    /* ── TF ── */
+                    else if (sec.id === 'tf') {
+                        if (mode === 'show') {
+                            body = `<div class="tf-row">
+            <button class="tf-btn tf-t disabled ${q.ans === true ? 'show-t' : ''}">✔ صح ${q.ans === true ? '← صحيح' : ''}</button>
+            <button class="tf-btn tf-f disabled ${q.ans === false ? 'show-f' : ''}">✘ خطأ ${q.ans === false ? '← صحيح' : ''}</button>
+          </div>`;
+                        } else {
+                            body = `<div class="tf-row">
+            <button class="tf-btn tf-t" id="tf_${key}_t" onclick="pickTF('${key}',true)">✔ صح</button>
+            <button class="tf-btn tf-f" id="tf_${key}_f" onclick="pickTF('${key}',false)">✘ خطأ</button>
+          </div>`;
+                        }
+                    }
+
+                    /* ── ESSAY ── */
+                    else {
+                        if (mode === 'show') {
+                            body = `<div class="model-box"><strong>📝 الإجابة النموذجية</strong>${q.model.replace(/\n/g, '<br>')}</div>`;
+                        } else {
+                            body = `<textarea class="essay-ta" id="essay_${key}" placeholder="اكتب إجابتك هنا..." rows="5" oninput="pickEssay('${key}',this.value)"></textarea>
+          <div class="char-hint">اكتب إجابة وافية ومنظمة</div>`;
+                        }
+                    }
+
+                    const expHtml = mode === 'show'
+                        ? `<div class="explain-strip"><span class="ei">💡</span><span>${q.explain}</span></div>`
+                        : '';
+
+                    card.innerHTML = `
+        <div class="q-top">
+          <div class="q-num">${gn}</div>
+          <div class="q-text">${mode === 'exam' ? '<span class="q-req">*</span>' : ''}${q.q}</div>
+        </div>
+        ${codeBlock}${body}${expHtml}`;
+
+                    wrap.appendChild(card);
+                });
+            });
+        }
+
+        /* ═══════════════ INTERACTION ═══════════════ */
+        function pickMCQ(key, chosen) {
+            userAnswers[key] = chosen;
+            document.getElementById('card_' + key).classList.add('answered');
+            const sec = key.split('_')[0];
+            const qi = parseInt(key.split('_')[1]);
+            SECTIONS.find(s => s.id === sec).qs[qi].opts.forEach((_, oi) => {
+                const el = document.getElementById('opt_' + key + '_' + oi);
+                el.classList.toggle('selected', oi === chosen);
+                el.querySelector('input').checked = oi === chosen;
+            });
+            updateProgress();
+        }
+
+        function pickTF(key, val) {
+            userAnswers[key] = val;
+            document.getElementById('card_' + key).classList.add('answered');
+            document.getElementById('tf_' + key + '_t').classList.toggle('selected', val === true);
+            document.getElementById('tf_' + key + '_f').classList.toggle('selected', val === false);
+            updateProgress();
+        }
+
+        function pickEssay(key, val) {
+            userAnswers[key] = val.trim();
+            document.getElementById('card_' + key).classList.toggle('answered', val.trim().length > 0);
+            updateProgress();
+        }
+
+        /* ═══════════════ PROGRESS ═══════════════ */
+        function totalQs() { return SECTIONS.reduce((a, s) => a + s.qs.length, 0); }
+        function answeredQs() {
+            return Object.keys(userAnswers).filter(k => {
+                const v = userAnswers[k];
+                return v !== undefined && v !== null && v !== '';
+            }).length;
+        }
+        function updateProgress() {
+            const t = totalQs(), a = answeredQs();
+            document.getElementById('progressFill').style.width = (t ? (a / t) * 100 : 0) + '%';
+            document.getElementById('progressLbl').textContent = a + ' / ' + t;
+        }
+
+        /* ═══════════════ CLEAR ═══════════════ */
+        function clearAll() {
+            if (!confirm('مسح جميع إجاباتك؟')) return;
+            userAnswers = {};
+            renderQuestions();
+            updateProgress();
+        }
+
+        /* ═══════════════ SUBMIT ═══════════════ */
+        function submitExam() {
+            const name = document.getElementById('sName').value.trim();
+            if (!name) {
+                document.getElementById('sName').style.borderColor = 'var(--red)';
+                document.getElementById('missingNote').textContent = '⚠️ يرجى إدخال الاسم أولاً';
+                document.getElementById('missingNote').classList.add('show');
+                document.getElementById('sName').focus();
+                return;
+            }
+            let missing = false;
+            SECTIONS.forEach(sec => {
+                if (sec.id === 'essay') return;
+                sec.qs.forEach((_, qi) => {
+                    const key = sec.id + '_' + qi;
+                    if (userAnswers[key] === undefined || userAnswers[key] === null) {
+                        missing = true;
+                        const c = document.getElementById('card_' + key);
+                        c.style.borderRightColor = 'var(--red)';
+                        if (!missing) c.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
+                });
+            });
+            if (missing) {
+                document.getElementById('missingNote').textContent = '⚠️ يرجى الإجابة على جميع أسئلة الاختيار وصح/خطأ';
+                document.getElementById('missingNote').classList.add('show');
+                document.querySelector('.q-card[style*="red"]')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            }
+            buildResults();
+        }
+
+        /* ═══════════════ BUILD RESULTS ═══════════════ */
+        function buildResults() {
+            document.getElementById('quizScreen').style.display = 'none';
+            document.getElementById('resultScreen').style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            const name = document.getElementById('sName').value.trim() || 'الطالب';
+            let totC = 0, totW = 0, totS = 0, totG = 0;
+
+            const secRes = SECTIONS.map(sec => {
+                let sc = 0, sw = 0, ss = 0;
+                sec.qs.forEach((q, qi) => {
+                    if (sec.id === 'essay') { ss++; totS++; return; }
+                    totG++;
+                    const ua = userAnswers[sec.id + '_' + qi];
+                    if (ua === undefined || ua === null) { ss++; totS++; }
+                    else if (
+                        (sec.id === 'mcq' && ua === q.ans) ||
+                        (sec.id === 'tf' && ua === q.ans)
+                    ) { sc++; totC++; }
+                    else { sw++; totW++; }
+                });
+                return { sec, sc, sw, ss };
+            });
+
+            const pct = totG ? Math.round((totC / totG) * 100) : 0;
+            const grade = pct >= 90 ? 'A+' : pct >= 80 ? 'A' : pct >= 70 ? 'B' : pct >= 60 ? 'C' : pct >= 50 ? 'D' : 'F';
+            const emoji = pct >= 80 ? '🏆' : pct >= 60 ? '👍' : pct >= 40 ? '📚' : '💪';
+            const msg = pct >= 80 ? 'أداء ممتاز! أنت متمكن من لغة PHP.' : pct >= 60 ? 'نتيجة جيدة — راجع النقاط الضعيفة.' : pct >= 40 ? 'راجع المادة وحاول مجدداً.' : 'تحتاج مراجعة شاملة للغة PHP.';
+
+            let html = `
+  <div class="result-hero fade-in">
+    <span class="rh-emoji">${emoji}</span>
+    <h2>نتيجة ${name}</h2>
+    <div class="rh-sub">${msg}</div>
+    <div class="score-big">
+      <span class="snum">${pct}%</span>
+      <span class="sden">— ${grade}</span>
+    </div>
+  </div>
+
+  <div class="stats-row fade-in">
+    <div class="rstat rs-c"><div class="rsn">${totC}</div><div class="rsl">صحيح</div></div>
+    <div class="rstat rs-w"><div class="rsn">${totW}</div><div class="rsl">خطأ</div></div>
+    <div class="rstat rs-s"><div class="rsn">${totS}</div><div class="rsl">مقالي/متروك</div></div>
+    <div class="rstat rs-p"><div class="rsn">${totG}</div><div class="rsl">مُقيَّم</div></div>
+  </div>`;
+
+            // Section bars
+            secRes.forEach(({ sec, sc, sw, ss }) => {
+                const g = sec.id !== 'essay' ? sec.qs.length : 0;
+                const sp = g ? Math.round((sc / g) * 100) : 0;
+                const col = sp >= 80 ? '#059669' : sp >= 50 ? '#7c3aed' : '#dc2626';
+                const bg = sp >= 80 ? '#ecfdf5' : sp >= 50 ? '#f3eeff' : '#fef2f2';
+                html += `<div class="sec-score-card fade-in">
+      <div class="ssc-row">
+        <div class="ssc-title">${sec.icon} ${sec.label}</div>
+        <div class="ssc-badge" style="background:${bg};color:${col}">
+          ${sec.id === 'essay' ? 'يُصحَّح يدوياً' : sc + ' / ' + g + ' — ' + sp + '%'}
+        </div>
+      </div>
+      ${sec.id !== 'essay'
+                        ? `<div class="ssc-bar"><div class="ssc-fill" style="width:0%;background:${col}" data-w="${sp}"></div></div>`
+                        : `<div style="font-size:12px;color:var(--muted)">تُصحَّح من قِبَل المدرس</div>`}
+    </div>`;
+            });
+
+            // Review
+            html += `<div class="review-hdr fade-in">🔍 مراجعة تفصيلية</div>`;
+            const letters = ['أ', 'ب', 'ج', 'د'];
+            let gn = 0;
+
+            SECTIONS.forEach(sec => {
+                sec.qs.forEach((q, qi) => {
+                    gn++;
+                    const key = sec.id + '_' + qi;
+                    const ua = userAnswers[key];
+                    let status = 'skip', slbl = 'لم يُجب';
+
+                    if (sec.id === 'essay') {
+                        status = ua && ua.length > 0 ? 'partial' : 'skip';
+                        slbl = status === 'partial' ? 'أُجيب عنه' : 'لم يُجب عنه';
+                    } else {
+                        if (ua === undefined || ua === null) { status = 'skip'; slbl = 'لم يُجب'; }
+                        else if (
+                            (sec.id === 'mcq' && ua === q.ans) ||
+                            (sec.id === 'tf' && ua === q.ans)
+                        ) { status = 'correct'; slbl = 'صحيح ✔'; }
+                        else { status = 'wrong'; slbl = 'خطأ ✘'; }
+                    }
+
+                    const dcls = status === 'correct' ? 'dot-c' : status === 'wrong' ? 'dot-w' : 'dot-s';
+                    const lcol = status === 'correct' ? 'var(--green)' : status === 'wrong' ? 'var(--red)' : '#f59e0b';
+                    let compHtml = '';
+
+                    if (sec.id === 'mcq') {
+                        const uAns = ua !== undefined && ua !== null ? letters[ua] + ' — ' + q.opts[ua] : 'لم يُجب';
+                        const cAns = letters[q.ans] + ' — ' + q.opts[q.ans];
+                        compHtml = `<div class="ans-cmp">
+          <div class="ac-box ${status === 'correct' ? 'ac-c' : 'ac-u'}"><div class="ac-lbl">إجابتك</div><div class="ac-val">${uAns}</div></div>
+          <div class="ac-box ac-c"><div class="ac-lbl">الإجابة الصحيحة</div><div class="ac-val">${cAns}</div></div>
+        </div>`;
+                    } else if (sec.id === 'tf') {
+                        const uAns = ua === true ? '✔ صح' : ua === false ? '✘ خطأ' : 'لم يُجب';
+                        const cAns = q.ans ? '✔ صح' : '✘ خطأ';
+                        compHtml = `<div class="ans-cmp">
+          <div class="ac-box ${status === 'correct' ? 'ac-c' : 'ac-u'}"><div class="ac-lbl">إجابتك</div><div class="ac-val">${uAns}</div></div>
+          <div class="ac-box ac-c"><div class="ac-lbl">الإجابة الصحيحة</div><div class="ac-val">${cAns}</div></div>
+        </div>`;
+                    } else {
+                        const uE = ua && ua.length > 0 ? ua.replace(/\n/g, '<br>') : '(لم تكتب إجابة)';
+                        compHtml = `<div class="ans-cmp">
+          <div class="ac-box ac-u" style="flex:2"><div class="ac-lbl">إجابتك</div><div class="ac-val" style="font-size:12.5px;line-height:1.7">${uE}</div></div>
+        </div>
+        <div class="model-box" style="margin-bottom:8px"><strong>📝 الإجابة النموذجية</strong>${q.model.replace(/\n/g, '<br>')}</div>`;
+                    }
+
+                    // Code in review
+                    const codeSnip = q.code ? `<div class="q-code" style="margin:6px 0 10px">${q.code}</div>` : '';
+
+                    html += `<div class="review-card fade-in" id="rc_${key}">
+        <div class="rc-hdr" onclick="togRev('${key}')">
+          <div class="rc-dot ${dcls}"></div>
+          <div class="rc-q"><span style="color:var(--muted);font-size:11px">س${gn} — </span>${q.q}</div>
+          <div class="rc-lbl" style="color:${lcol}">${slbl}</div>
+          <div class="rc-tog">⌄</div>
+        </div>
+        <div class="rc-body">
+          <div class="rc-inner">
+            ${codeSnip}${compHtml}
+            <div class="explain-strip"><span class="ei">💡</span><span>${q.explain}</span></div>
+          </div>
+        </div>
+      </div>`;
+                });
+            });
+
+            html += `<div class="result-btns fade-in">
+    <button class="btn-retry" onclick="retryExam()">🔄 إعادة الاختبار</button>
+    <button class="btn-home"  onclick="goHome()">🏠 الصفحة الرئيسية</button>
+  </div>`;
+
+            document.getElementById('resultScreen').innerHTML = html;
+
+            // Animate progress bars
+            setTimeout(() => {
+                document.querySelectorAll('.ssc-fill').forEach(el => {
+                    const w = el.dataset.w;
+                    el.style.width = '0%';
+                    setTimeout(() => el.style.width = w + '%', 80);
+                });
+            }, 200);
+        }
+
+        /* ═══════════════ HELPERS ═══════════════ */
+        function togRev(key) {
+            const c = document.getElementById('rc_' + key);
+            const was = c.classList.contains('open');
+            document.querySelectorAll('.review-card.open').forEach(x => x.classList.remove('open'));
+            if (!was) c.classList.add('open');
+        }
+
+        function retryExam() {
+            userAnswers = {};
+            document.getElementById('resultScreen').style.display = 'none';
+            document.getElementById('quizScreen').style.display = 'block';
+            document.getElementById('sName').style.borderColor = '';
+            document.getElementById('missingNote').classList.remove('show');
+            renderQuestions();
+            updateProgress();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function goHome() {
+            userAnswers = {};
+            document.getElementById('resultScreen').style.display = 'none';
+            document.getElementById('quizScreen').style.display = 'none';
+            document.getElementById('modeScreen').style.display = 'flex';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+
+</html>
